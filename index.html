@@ -1,68 +1,533 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ایلیا ستوده‌نیا</title>
-    <link rel="icon" href="images/logo_stn.png" />
-    <link rel="stylesheet" href="style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    <title>Ilya Sotoodenia — Computer Engineering Student</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Ilya Sotoodenia (ایلیا ستوده‌نیا) — Computer Engineering student building interpreters, evolutionary AI experiments, and clean web software."
     />
-    <!-- اضافه کردن فونت استعداد برای زبان فارسی -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazir&display=swap">
+    <meta property="og:title" content="Ilya Sotoodenia — Portfolio" />
+    <meta
+      property="og:description"
+      content="Computer Engineering student exploring Programming Languages, AI, and Software Engineering."
+    />
+    <meta property="og:image" content="images/hero-banner.png" />
+    <meta name="theme-color" content="#0f0f11" />
+
+    <link rel="icon" type="image/png" href="images/logo_stn.png" />
+
+    <!-- Fonts: Poppins (EN), JetBrains Mono (Code/Labels), Vazirmatn (FA) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
-    <div class="language-toggle">
-      <button id="langBtn" onclick="toggleLang()">EN</button>
+    <!-- Subtle ambient obsidian glow backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb orb-gold"></div>
+      <div class="ambient-orb orb-cyan"></div>
+      <div class="ambient-grid"></div>
     </div>
 
-    <button class="toggle-theme" id="themeToggle">
-      <i class="bi bi-brightness-high"></i>
-    </button>
+    <main class="app-shell">
+      <!-- ==================== STICKY SIDEBAR ==================== -->
+      <aside class="sidebar" id="sidebar" data-sidebar>
+        <div class="sidebar-card">
+          <!-- Top Utility Bar inside Sidebar -->
+          <div class="sidebar-utils">
+            <button
+              type="button"
+              class="util-pill"
+              id="langToggle"
+              aria-label="Switch language to Persian"
+            >
+              <span class="util-dot"></span>
+              <span id="langLabel">FA</span>
+            </button>
 
-    <div class="container">
-      <div class="picture">
-        <img src="images/stn.jpg" alt="ilya profile photo" />
+            <button
+              type="button"
+              class="util-icon-btn"
+              id="themeToggle"
+              aria-label="Toggle color theme"
+              title="Toggle theme"
+            >
+              <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Profile Identity -->
+          <div class="sidebar-info">
+            <figure class="avatar-box">
+              <img
+                id="profileAvatar"
+                src="images/stn.jpg"
+                alt="STN monogram — Ilya Sotoodenia"
+                width="132"
+                height="132"
+              />
+              <span class="status-ring" title="Open to Collaborate">
+                <span class="status-dot"></span>
+              </span>
+            </figure>
+
+            <div class="info-content">
+              <h1 class="profile-name" id="profileName">Ilya Sotoodenia</h1>
+              <p class="profile-role" id="profileRole">Computer Engineering Student</p>
+              <div class="status-chip">
+                <span class="status-chip-dot"></span>
+                <span id="profileStatus">Open to Collaborate</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="info-more-btn"
+              id="infoMoreBtn"
+              aria-expanded="false"
+              aria-controls="sidebarMore"
+              aria-label="Show Contacts"
+            >
+              <span id="infoMoreLabel">Show Contacts</span>
+              <svg class="icon chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="sidebar-cta-wrap">
+            <a href="#contact" class="gold-cta-btn" id="primaryCtaBtn">
+              <span id="primaryCtaLabel">Let's Talk</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Expandable Contacts & Socials -->
+          <div class="sidebar-more" id="sidebarMore">
+            <div class="sidebar-more-inner">
+              <div class="separator"></div>
+
+              <ul class="contacts-list">
+                <li class="contact-item">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <rect x="2" y="4" width="20" height="16" rx="3" />
+                      <path d="m2 7 10 7 10-7" />
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <p class="contact-title" id="emailLabel">EMAIL</p>
+                    <div class="contact-value-row">
+                      <a
+                        id="profileEmailLink"
+                        href="mailto:ilyasotoodenia@gmail.com"
+                        class="contact-value"
+                        title="ilyasotoodenia@gmail.com"
+                        >ilyasotoodenia@gmail.com</a
+                      >
+                      <button
+                        type="button"
+                        class="mini-copy-btn"
+                        id="copyEmailBtn"
+                        aria-label="Copy email"
+                        title="Copy email"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="9" y="9" width="13" height="13" rx="2" />
+                          <path
+                            d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="contact-item">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path
+                        d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"
+                      />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <p class="contact-title" id="locationLabel">LOCATION</p>
+                    <span class="contact-value" id="profileLocation">Iran</span>
+                  </div>
+                </li>
+
+                <li class="contact-item">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path
+                        d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                      />
+                    </svg>
+                  </div>
+                  <div class="contact-meta">
+                    <p class="contact-title" id="githubLabel">GITHUB</p>
+                    <a
+                      href="https://github.com/stn-ilya"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-value"
+                      >github.com/stn-ilya</a
+                    >
+                  </div>
+                </li>
+              </ul>
+
+              <div class="separator"></div>
+
+              <ul class="social-list" id="sidebarSocials" aria-label="Social links"></ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN CONTENT AREA ==================== -->
+      <div class="main-content">
+        <!-- Corner Frosted-Glass Navigation (top-end on desktop, bottom dock on mobile) -->
+        <nav class="navbar" aria-label="Main navigation">
+          <ul class="navbar-list">
+            <li>
+              <button
+                type="button"
+                class="navbar-link active"
+                data-nav-link="about"
+              >
+                About
+              </button>
+            </li>
+            <li>
+              <button type="button" class="navbar-link" data-nav-link="projects">
+                Projects
+              </button>
+            </li>
+            <li>
+              <button type="button" class="navbar-link" data-nav-link="journey">
+                Journey
+              </button>
+            </li>
+            <li>
+              <button type="button" class="navbar-link" data-nav-link="skills">
+                Skills
+              </button>
+            </li>
+            <li>
+              <button type="button" class="navbar-link" data-nav-link="contact">
+                Contact
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- ========== TAB 1: ABOUT ========== -->
+        <article class="panel active" data-page="about" id="page-about">
+          <header class="panel-header">
+            <h2 class="article-title" id="aboutTitle">About Me</h2>
+          </header>
+
+          <!-- Bespoke Higgsfield Hero Banner -->
+          <div class="hero-visual spotlight-card">
+            <img
+              id="heroBannerImg"
+              src="images/hero-banner.png"
+              alt="Abstract dark obsidian and brushed gold circuit architecture"
+              loading="eager"
+            />
+            <div class="hero-visual-overlay">
+              <span class="hero-chip" id="heroBadge">STN · Portfolio</span>
+              <p class="hero-tagline" id="heroTagline">
+                Building interpreters, evolutionary AI experiments, and clean software.
+              </p>
+            </div>
+          </div>
+
+          <section class="about-text" id="aboutParagraphs"></section>
+
+          <!-- Compact Metric Strip -->
+          <section class="stats-grid" id="aboutStats"></section>
+
+          <!-- Interests Bento Grid (x1ew.github.io DNA) -->
+          <section class="section-block">
+            <h3 class="section-title" id="interestsTitle">Core Interests</h3>
+            <ul class="interests-grid" id="interestsGrid"></ul>
+          </section>
+
+          <!-- Focus Callout Strip -->
+          <section class="focus-strip spotlight-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="focus-title" id="focusTitle">Currently Exploring</h4>
+              <p class="focus-text" id="focusText"></p>
+            </div>
+          </section>
+        </article>
+
+        <!-- ========== TAB 2: PROJECTS ========== -->
+        <article class="panel" data-page="projects" id="page-projects">
+          <header class="panel-header">
+            <h2 class="article-title" id="projectsTitle">Projects</h2>
+            <p class="article-subtitle" id="projectsSubtitle"></p>
+          </header>
+
+          <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+
+          <!-- Open-source Timeline List (nod to x1ew.github.io timeline view) -->
+          <section class="section-block timeline-section">
+            <div class="title-wrapper">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path
+                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="section-title no-margin" id="projectsTimelineTitle">
+                Open-Source Milestones
+              </h3>
+            </div>
+            <ol class="timeline-list" id="projectsTimeline"></ol>
+          </section>
+        </article>
+
+        <!-- ========== TAB 3: JOURNEY ========== -->
+        <article class="panel" data-page="journey" id="page-journey">
+          <header class="panel-header">
+            <h2 class="article-title" id="journeyTitle">Journey</h2>
+          </header>
+
+          <section class="timeline-section">
+            <div class="title-wrapper">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M22 10 12 5 2 10l10 5 10-5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <h3 class="section-title no-margin" id="educationTitle">Education</h3>
+            </div>
+            <ol class="timeline-list" id="educationTimeline"></ol>
+          </section>
+
+          <section class="timeline-section">
+            <div class="title-wrapper">
+              <div class="icon-box" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h3 class="section-title no-margin" id="courseworkTitle">
+                Academic &amp; Project Milestones
+              </h3>
+            </div>
+            <ol class="timeline-list" id="milestonesTimeline"></ol>
+          </section>
+
+          <section class="focus-strip spotlight-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h4 class="focus-title" id="journeyNoteTitle">Always Building</h4>
+              <p class="focus-text" id="journeyNoteText"></p>
+            </div>
+          </section>
+        </article>
+
+        <!-- ========== TAB 4: SKILLS ========== -->
+        <article class="panel" data-page="skills" id="page-skills">
+          <header class="panel-header">
+            <h2 class="article-title" id="skillsTitle">Skills</h2>
+            <p class="article-subtitle" id="skillsSubtitle"></p>
+          </header>
+
+          <div class="skills-categories" id="skillsContainer"></div>
+        </article>
+
+        <!-- ========== TAB 5: CONTACT ========== -->
+        <article class="panel" data-page="contact" id="page-contact">
+          <header class="panel-header">
+            <h2 class="article-title" id="contactTitle">Contact</h2>
+            <p class="article-subtitle" id="contactSubtitle"></p>
+          </header>
+
+          <section class="section-block">
+            <h3 class="section-title" id="directChannelsTitle">Direct Channels</h3>
+            <div class="channel-grid" id="contactChannels"></div>
+          </section>
+
+          <section class="section-block">
+            <h3 class="section-title" id="formTitle">Quick Message</h3>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="msgName"
+                  class="form-input"
+                  placeholder="Your name"
+                  required
+                />
+                <input
+                  type="email"
+                  id="msgEmail"
+                  class="form-input"
+                  placeholder="Your email address"
+                />
+              </div>
+              <input
+                type="text"
+                id="msgSubject"
+                class="form-input"
+                placeholder="Subject"
+              />
+              <textarea
+                id="msgBody"
+                class="form-input form-textarea"
+                rows="4"
+                placeholder="Write your message..."
+                required
+              ></textarea>
+
+              <div class="form-actions">
+                <button type="submit" class="gold-cta-btn form-submit-btn">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                  <span id="sendMailLabel">Open in Email Client</span>
+                </button>
+                <button
+                  type="button"
+                  class="outline-btn"
+                  id="copyMsgBtn"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    />
+                  </svg>
+                  <span id="copyMsgLabel">Copy Message</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="focus-strip spotlight-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="focus-title" id="certHintTitle">Certifications &amp; Resume</h4>
+              <p class="focus-text" id="certHintText"></p>
+            </div>
+          </section>
+        </article>
       </div>
+    </main>
 
-      <h1 id="name">ilya sotoodenia</h1>
-      <p id="description">Computer Engineering Student</p>
+    <!-- Project Detail Modal -->
+    <div
+      class="modal-overlay"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          type="button"
+          class="modal-close"
+          id="modalCloseBtn"
+          aria-label="Close modal"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
 
-      <div class="socials">
-        <a href="https://instagram.com/stn_ilya" target="_blank"><i class="bi bi-instagram"></i></a>
-        <a href="https://github.com/stn-ilya" target="_blank"><i class="bi bi-github"></i></a>
-        <a href="https://t.me/stn_ilya" target="_blank"><i class="bi bi-telegram"></i></a>
+        <div class="modal-cover">
+          <img id="modalImage" src="" alt="" />
+          <span class="project-badge" id="modalBadge"></span>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-meta-row">
+            <span class="modal-year" id="modalYear"></span>
+            <span class="modal-stars" id="modalStars" hidden></span>
+          </div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-summary" id="modalSummary"></p>
+
+          <h4 class="modal-subtitle" id="modalHighlightsLabel">Key Highlights</h4>
+          <ul class="modal-highlights" id="modalHighlights"></ul>
+
+          <h4 class="modal-subtitle" id="modalStackLabel">Tech Stack</h4>
+          <div class="tag-list" id="modalTags"></div>
+
+          <div class="modal-footer">
+            <a
+              id="modalRepoLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gold-cta-btn"
+            >
+              <span id="modalRepoLabel">View on GitHub</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <script>
-      const toggleBtn = document.getElementById("themeToggle");
-      toggleBtn.addEventListener("click", () => {
-        document.body.classList.toggle("light");
-        const icon = toggleBtn.querySelector("i");
-        if (document.body.classList.contains("light")) {
-          icon.classList.replace("bi-brightness-high", "bi-moon");
-        } else {
-          icon.classList.replace("bi-moon", "bi-brightness-high");
-        }
-      });
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      function toggleLang() {
-        const currentLang = document.getElementById("langBtn").innerText;
-        if (currentLang === "EN") {
-          document.getElementById("langBtn").innerText = "فارسی";
-          document.getElementById("name").innerText = "ایلیا ستوده نیا";
-          document.getElementById("description").innerText = "دانشجوی مهندسی کامپیوتر";
-          document.body.style.fontFamily = "'Vazir', sans-serif";  // تغییر فونت به استعداد
-        } else {
-          document.getElementById("langBtn").innerText = "EN";
-          document.getElementById("name").innerText = "ilya sotoodenia";
-          document.getElementById("description").innerText = "Computer Engineering Student";
-          document.body.style.fontFamily = "'Poppins', sans-serif";  // بازگشت به فونت انگلیسی
-        }
-      }
-    </script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>
